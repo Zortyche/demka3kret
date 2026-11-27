@@ -1,0 +1,37 @@
+<Window x:Class="ShoeShopva.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация — Магазин строительных материалов"
+        Height="480" Width="700"
+        Background="{StaticResource MainBrush}"
+        WindowStartupLocation="CenterScreen"
+        Icon="Images/icon.ico">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Логотип -->
+        <Border Grid.Column="0" Background="{StaticResource SecondaryBrush}" Margin="5" CornerRadius="4">
+            <Image Source="Images/icon.png" Stretch="Uniform" Margin="20"/>
+        </Border>
+
+        <!-- Форма входа -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20">
+            <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин:"/>
+            <TextBox x:Name="LoginBox" Width="250" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="Пароль:" Margin="0,10,0,0"/>
+            <PasswordBox x:Name="PasswordBox" Width="250" HorizontalAlignment="Left"/>
+
+            <Button x:Name="btnLogin" Content="Войти" Style="{StaticResource AccentButton}"
+                    Width="150" Margin="0,20,0,0" Click="LoginButton_Click"/>
+            <Button x:Name="btnGuest" Content="Войти как гость" Style="{StaticResource SecondaryButton}"
+                    Width="150" Margin="0,5,0,0" Click="Guest_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

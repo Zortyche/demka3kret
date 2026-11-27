@@ -1,0 +1,22 @@
+<Window x:Class="ShoeShopva.OrderEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="600" Height="700" WindowStartupLocation="CenterOwner">
+<ScrollViewer VerticalScrollBarVisibility="Auto">
+<StackPanel Margin="15">
+<TextBlock Text="Клиент" Margin="2,5,2,0"/>
+<ComboBox x:Name="customer" />
+<TextBlock Text="Статус заказа" Margin="2,5,2,0"/>
+<ComboBox x:Name="status" />
+<TextBlock Text="Пункт выдачи" Margin="2,5,2,0"/>
+<ComboBox x:Name="point" />
+<TextBlock Text="Дата заказа" Margin="2,5,2,0"/>
+<DatePicker x:Name="orderDate" />
+<TextBlock Text="Дата выдачи" Margin="2,5,2,0"/>
+<DatePicker x:Name="deliveryDate" />
+<TextBlock Text="Код получения" Margin="2,5,2,0"/>
+<TextBox x:Name="code" />
+<TextBlock Text="Артикулы и количество (например: PMEZMH:2, BPV4MM:1)" Margin="2,5,2,0"/>
+<TextBox x:Name="items" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="65"/>
+<Button  Content="Сохранить" Click="Save_Click"/>
+<Button  Content="Назад" Click="Back_Click"/>
+</StackPanel>
+</ScrollViewer>
+</Window>

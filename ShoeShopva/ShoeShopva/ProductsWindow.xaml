@@ -1,0 +1,55 @@
+<Window x:Class="ShoeShopva.ProductsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="1100" Height="720" WindowStartupLocation="CenterOwner">
+<DockPanel Margin="12">
+<StackPanel DockPanel.Dock="Top">
+<DockPanel Background="{StaticResource SecondaryBrush}">
+<TextBlock x:Name="fio" DockPanel.Dock="Right" Margin="10"/>
+<TextBlock Text="Каталог товаров" FontSize="24" Margin="10"/>
+</DockPanel>
+<WrapPanel Margin="0,6">
+<Button  Content="Выход" Click="Back_Click"/>
+<TextBox x:Name="search" Width="230" ToolTip="Поиск"/>
+<ComboBox x:Name="manufacturer" Width="190"/>
+<ComboBox x:Name="sort" Width="190"/>
+<Button x:Name="ordersButton" Content="Заказы" Click="Orders_Click"/>
+<Button x:Name="addButton" Content="Добавить товар" Click="Add_Click"/>
+<Button x:Name="editButton" Content="Редактировать" Click="Edit_Click"/>
+<Button x:Name="deleteButton" Content="Удалить" Click="Delete_Click"/>
+</WrapPanel>
+</StackPanel>
+<ListBox x:Name="list" MouseDoubleClick="List_DoubleClick">
+<ListBox.ItemContainerStyle>
+<Style TargetType="ListBoxItem">
+<Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+<Setter Property="Background" Value="{Binding Background}"/>
+</Style>
+</ListBox.ItemContainerStyle>
+<ListBox.ItemTemplate>
+<DataTemplate>
+<DockPanel Margin="5">
+<Image DockPanel.Dock="Left" Source="{Binding Photo}" Width="140" Height="100" Margin="8"/>
+<StackPanel>
+<TextBlock Text="{Binding Heading}" FontWeight="Bold"/>
+<TextBlock Text="{Binding Info}" TextWrapping="Wrap"/>
+<WrapPanel>
+<TextBlock Text="{Binding Price}">
+<TextBlock.Style>
+<Style TargetType="TextBlock">
+<Style.Triggers>
+<DataTrigger Binding="{Binding Discounted}" Value="True">
+<Setter Property="Foreground" Value="Red"/>
+<Setter Property="TextDecorations" Value="Strikethrough"/>
+</DataTrigger>
+</Style.Triggers>
+</Style>
+</TextBlock.Style>
+</TextBlock>
+<TextBlock Text="{Binding NewPrice}" Margin="8,0,0,0"/>
+</WrapPanel>
+<TextBlock Text="{Binding Stock}"/>
+</StackPanel>
+</DockPanel>
+</DataTemplate>
+</ListBox.ItemTemplate>
+</ListBox>
+</DockPanel>
+</Window>
